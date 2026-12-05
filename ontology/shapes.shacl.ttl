@@ -1,0 +1,36 @@
+# STEM instance shape for reed-bed-wetland.
+# Evaluated with community-grounds-kit/ontology/shapes.shacl.ttl.
+
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix made: <urn:qualia:made:> .
+@prefix kit:  <urn:qualia:design:community-grounds-kit:> .
+@prefix design: <urn:qualia:design:reed-bed-wetland:> .
+
+design:ArtefactShape a sh:NodeShape ;
+    sh:targetNode design:rev1 ;
+    sh:node kit:CivicsFacilityShape ;
+    sh:property [ sh:path made:lengthM ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0.0 ] ;
+    sh:property [ sh:path made:widthM ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0.0 ] ;
+    sh:property [ sh:path made:heightM ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0.0 ] ;
+    sh:property [ sh:path made:curbMassKg ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0.0 ] ;
+    sh:property [ sh:path made:substrate ; sh:minCount 1 ; sh:in ( "engineered_pad" "compacted_grade" "soil_footings" "soil_rooted" "soil_bed" "water_surface" ) ] ;
+    sh:property [ sh:path made:waterRelation ; sh:minCount 1 ; sh:in ( "above_grade" "afloat" ) ] ;
+    sh:property [ sh:path made:collisionResponse ; sh:minCount 1 ; sh:in ( "static_stop" "breakable" "rooted_sway" "yield_then_stop" ) ] ;
+    sh:property [ sh:path made:mount ; sh:minCount 1 ; sh:in ( "fixed" "iso_skid" "skid_bay" ) ] ;
+    sh:property [ sh:path made:hasComponent ; sh:minCount 1 ] ;
+    sh:property [ sh:path made:hasCostEstimate ; sh:minCount 1 ] ;
+    sh:property [ sh:path made:annualEnergyKWh ; sh:minCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path made:pathway ; sh:minCount 1 ] ;
+    sh:property [ sh:path made:product ; sh:minCount 1 ] ;
+    sh:property [ sh:path made:feedstock ; sh:minCount 1 ] .
+
+design:CostShape a sh:NodeShape ;
+    sh:targetClass made:CostEstimate ;
+    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:hasValue unit:AUD ] ;
+    sh:property [ sh:path made:priceYear ; sh:minCount 1 ] ;
+    sh:property [ sh:path made:priceStatus ; sh:in ( "working-assumption" "site-quote" ) ] .
+

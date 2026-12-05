@@ -1,0 +1,10 @@
+{
+  "schema": "synth.project/v2",
+  "name": "reed-bed-wetland",
+  "domain": "made_world",
+  "entity_iri": "https://qualia.poiesis.org/entities/reed-bed-wetland",
+  "entry_source": "source/reed-bed-wetland.vibe",
+  "actuation_source": "source/actuation.vibe",
+  "manifest": "manifest.q42.yaml",
+  "license": "CC-BY-NC-ND-4.0"
+}

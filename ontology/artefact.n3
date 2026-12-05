@@ -1,0 +1,173 @@
+# Reed-bed wetland
+# Protecting the moral and material interests of the author (UDHR Article 27(2) / ICESCR Article 15(1)(c)).
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix log:  <http://www.w3.org/2000/10/swap/log#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix made: <urn:qualia:made:> .
+@prefix q42:  <urn:qualia:ontology:> .
+@prefix kit:  <urn:qualia:design:community-grounds-kit:> .
+@prefix design: <urn:qualia:design:reed-bed-wetland:> .
+@prefix part: <urn:qualia:design:reed-bed-wetland:part:> .
+@prefix port: <urn:qualia:design:reed-bed-wetland:port:> .
+
+design:rev1 a made:Artefact , made:CivicsFacility , dcat:Dataset ;
+    rdfs:label "Reed-bed wetland"@en ;
+    dct:title "Reed-bed wetland"@en ;
+    dct:identifier <urn:qualia:design:reed-bed-wetland:rev1> , <did:q42:design:reed_bed_wetland> ;
+    odrl:hasPolicy "PermissiveCommons" ;
+    q42:inalienableMoralRights "true"^^xsd:boolean ;
+    q42:embodimentFormat "holographic-10d-v2" ;
+    q42:fiction "true"^^xsd:boolean ;
+    q42:hasAnimationClip "greywater_inlet_flow", "weir_level_adjust", "treated_outlet_discharge" ;
+    made:lengthM "4.360"^^xsd:decimal ;
+    made:widthM "2.100"^^xsd:decimal ;
+    made:heightM "1.300"^^xsd:decimal ;
+    made:curbMassKg "2200.0"^^xsd:decimal ;
+    made:substrate "soil_bed" ;
+    made:waterRelation "above_grade" ;
+    made:collisionResponse "breakable" ;
+    made:breakImpulseN "700.0"^^xsd:decimal ;
+    made:hasComponent part:cell, part:gravel, part:weir ;
+    made:hasPort port:greywater-in, port:treated-out, port:irrigation-out ;
+    made:hasCostEstimate design:capex , design:opex ;
+    made:annualEnergyKWh "60.0"^^xsd:decimal ;
+    made:mount "fixed" ;
+    made:pathway "water_cycle" ;
+    made:product "treated_water" ;
+    made:feedstock "greywater,sewage_liquor" .
+
+design:capex a made:CostEstimate ;
+    rdfs:label "Indicative installed capital"@en ;
+    qudt:numericValue "8500"^^xsd:decimal ;
+    qudt:unit unit:AUD ;
+    made:priceYear "2026"^^xsd:gYear ;
+    made:priceStatus "working-assumption" ;
+    made:priceBasis "real-AUD-ex-GST" ;
+    dct:description "Working assumption for a typical regional Australian install. Replace with a named site quote (D08) before a Place upgrade is claimed."@en .
+
+design:opex a made:CostEstimate ;
+    rdfs:label "Indicative annual operating cost"@en ;
+    qudt:numericValue "420"^^xsd:decimal ;
+    qudt:unit unit:AUD ;
+    made:priceYear "2026"^^xsd:gYear ;
+    made:priceStatus "working-assumption" ;
+    made:priceBasis "real-AUD-ex-GST-per-year" ;
+    dct:description "Working assumption for maintenance, consumables and routine labour. Replace with a site operations record."@en .
+
+{ ?a made:substrate "engineered_pad" } => { ?a made:placementRule "sit_slab_on_grade" } .
+{ ?a made:substrate "compacted_grade" } => { ?a made:placementRule "sit_skid_on_grade" } .
+{ ?a made:substrate "soil_footings" } => { ?a made:placementRule "footings_into_grade" } .
+{ ?a made:substrate "soil_rooted" } => { ?a made:placementRule "roots_below_grade_crown_above" } .
+{ ?a made:substrate "soil_bed" } => { ?a made:placementRule "bed_on_grade" } .
+{ ?a made:substrate "water_surface" } => { ?a made:placementRule "float_on_waterline" } .
+{ ?a made:mount "iso_skid" } => { ?a made:placementRule "sit_skid_on_grade_lift_out" } .
+{ ?a made:mount "iso_skid" } => { ?a made:deployMode "drop_in_lift_out" } .
+{ ?a made:mount "skid_bay" } => { ?a made:placementRule "seat_in_iso_skid_bay" } .
+{ ?a made:fitsFormFactor "iso_skid_20" } => { ?a made:seatsInFormFactor "iso_skid_20" } .
+{ ?a made:hasPort port:bay-bus } => { ?a made:couplesNeighbourBay "true" } .
+{ ?a made:hasPort port:end-couple-thermal } => { ?a made:couplesNextContainer "true" } .
+{ ?a made:pathway "syn_diesel" } => { ?a made:feedsProduct "synthetic_diesel" } .
+{ ?a made:product "synthetic_diesel" } => { ?a made:fuelClass "synthetic_diesel" } .
+{ ?a made:soilRole "phytoremediation" } => { ?a made:placementRule "bed_on_contaminated_grade" } .
+{ ?a made:soilRole "poor_soil_oil_crop" } => { ?a made:growsOn "poor_or_marginal_soil" } .
+{ ?a made:hasPort port:syn-diesel } => { ?a made:outputsFuel "synthetic_diesel" } .
+{ ?a made:hasPort port:hydrogen-out } => { ?a made:suppliesHydrogen "true" } .
+{ ?a made:pathway "crop_materials" } => { ?a made:feedsProduct "construction_and_filament" } .
+{ ?a made:pathway "fertility" } => { ?a made:feedsProduct "soil_amendment" } .
+{ ?a made:pathway "water_cycle" } => { ?a made:feedsProduct "living_water" } .
+{ ?a made:product "filament" } => { ?a made:outputsMaterial "3d_filament" } .
+{ ?a made:product "brick" } => { ?a made:outputsMaterial "construction_brick" } .
+{ ?a made:product "vermicast" } => { ?a made:outputsFertiliser "vermicast" } .
+{ ?a made:product "urea_fertiliser" } => { ?a made:outputsFertiliser "urea" } .
+{ ?a made:product "biochar" } => { ?a made:outputsAmendment "biochar" } .
+{ ?a made:hasPort port:sewage-in } => { ?a made:acceptsSewage "true" } .
+{ ?a made:hasPort port:filament-out } => { ?a made:outputsMaterial "3d_filament" } .
+{ ?a made:hasPort port:vermicast-out } => { ?a made:outputsFertiliser "vermicast" } .
+{ ?a made:waterRelation "above_grade" } => { ?a made:buoyancy "none" } .
+{ ?a made:waterRelation "afloat" } => { ?a made:buoyancy "displace" } .
+{ ?a made:collisionResponse "static_stop" } => { ?a made:onImpact "stop_actor" } .
+{ ?a made:collisionResponse "breakable" } => { ?a made:onImpact "fracture_if_impulse_exceeds_breakImpulseN" } .
+{ ?a made:collisionResponse "rooted_sway" } => { ?a made:onImpact "sway_then_stop" } .
+{ ?a made:collisionResponse "yield_then_stop" } => { ?a made:onImpact "push_then_stop" } .
+{ ?a made:thermalExportKw ?q } => { ?a made:thermalConvention "positive_export_waste_heat_negative_import" } .
+{ ?a made:substrate "water_surface" . ?a made:waterRelation "above_grade" } => { ?a made:stemViolation "afloat_required_on_water_surface" } .
+{ ?a made:mount "skid_bay" } => { ?a made:stemFactor kit:factorBayFit } .
+{ ?a made:pathway "syn_diesel" } => { ?a made:stemFactor kit:factorSynDieselCompleteness } .
+{ ?a made:pathway "crop_materials" } => { ?a made:stemFactor kit:factorCropMaterialsOfftake } .
+{ ?a made:pathway "fertility" } => { ?a made:stemFactor kit:factorFertilityLoop } .
+{ ?a made:pathway "water_cycle" } => { ?a made:stemFactor kit:factorWaterCycle } .
+{ ?a a made:Artefact } => { ?a made:stemFactor kit:factorPlacementDeclared } .
+{ ?a a made:Artefact } => { ?a made:stemFactor kit:factorMassEnergyDeclared } .
+{ ?a a made:Artefact } => { ?a made:stemFactor kit:factorPriceQudt } .
+{ ?a a made:CostEstimate } => { ?a made:notAPlaceUpgradeClaim "true" } .
+
+part:cell a made:WetlandCell , made:Component ;
+    rdfs:label "Cell"@en ;
+    made:jointKind "fixed" .
+
+part:gravel a made:WetlandGravel , made:Component ;
+    rdfs:label "Gravel"@en ;
+    made:jointKind "fixed" .
+
+part:rd0 a made:Reed , made:Component ;
+    rdfs:label "Reed"@en ;
+    made:jointKind "fixed" .
+
+part:weir a made:WetlandWeir , made:Component ;
+    rdfs:label "Weir"@en ;
+    made:jointKind "fixed" .
+
+port:greywater-in a made:GreywaterIn , made:FunctionalPort ;
+    rdfs:label "greywater-in"@en .
+port:treated-out a made:TreatedWater , made:FunctionalPort ;
+    rdfs:label "treated-out"@en .
+port:irrigation-out a made:IrrigationOut , made:FunctionalPort ;
+    rdfs:label "irrigation-out"@en .
+
+design:ArtefactShape a sh:NodeShape ;
+    sh:targetNode design:rev1 ;
+    sh:node kit:CivicsFacilityShape ;
+    sh:property [ sh:path made:lengthM ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0.0 ] ;
+    sh:property [ sh:path made:widthM ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0.0 ] ;
+    sh:property [ sh:path made:heightM ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0.0 ] ;
+    sh:property [ sh:path made:curbMassKg ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0.0 ] ;
+    sh:property [ sh:path made:substrate ; sh:minCount 1 ; sh:in ( "engineered_pad" "compacted_grade" "soil_footings" "soil_rooted" "soil_bed" "water_surface" ) ] ;
+    sh:property [ sh:path made:waterRelation ; sh:minCount 1 ; sh:in ( "above_grade" "afloat" ) ] ;
+    sh:property [ sh:path made:collisionResponse ; sh:minCount 1 ; sh:in ( "static_stop" "breakable" "rooted_sway" "yield_then_stop" ) ] ;
+    sh:property [ sh:path made:mount ; sh:minCount 1 ; sh:in ( "fixed" "iso_skid" "skid_bay" ) ] ;
+    sh:property [ sh:path made:hasComponent ; sh:minCount 1 ] ;
+    sh:property [ sh:path made:hasCostEstimate ; sh:minCount 1 ] ;
+    sh:property [ sh:path made:annualEnergyKWh ; sh:minCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path made:pathway ; sh:minCount 1 ] ;
+    sh:property [ sh:path made:product ; sh:minCount 1 ] ;
+    sh:property [ sh:path made:feedstock ; sh:minCount 1 ] .
+
+design:CostShape a sh:NodeShape ;
+    sh:targetClass made:CostEstimate ;
+    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:hasValue unit:AUD ] ;
+    sh:property [ sh:path made:priceYear ; sh:minCount 1 ] ;
+    sh:property [ sh:path made:priceStatus ; sh:in ( "working-assumption" "site-quote" ) ] .
+
+@prefix poiesis: <https://qualia.poiesis.org/ontology#> .
+<https://qualia.poiesis.org/entities/reed-bed-wetland> poiesis:canonicalMadeWorldTwin true ;
+    <http://purl.org/dc/terms/creator> "Timothy Charles Holborn" ;
+    <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by-nc-nd/4.0/> .
+<https://qualia.poiesis.org/entities/reed-bed-wetland> poiesis:hasPlantingSocket <https://qualia.poiesis.org/entities/reed-bed-wetland#subsurface_gravel_macrophyte_rootzone> ;
+    poiesis:admitsBiosphereTwin <https://ecopunk.org/entity/taxa/phragmites-australis> .
+
+{
+    ?enclosure poiesis:hasPlantingSocket ?sock ;
+               poiesis:admitsBiosphereTwin ?taxon .
+} => {
+    ?sock poiesis:arefExternalTwin ?taxon ;
+          poiesis:enforcesDomAx1Separation true .
+} .
