@@ -117,7 +117,7 @@ part:gravel a made:WetlandGravel , made:Component ;
     rdfs:label "Gravel"@en ;
     made:jointKind "fixed" .
 
-part:rd0 a made:Reed , made:Component ;
+part:rd0 a poiesis:ReedSocketRole , made:Component ;
     rdfs:label "Reed"@en ;
     made:jointKind "fixed" .
 
